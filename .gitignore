@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.exe
+*.jsonl
+rules.json
+artifacts/
+dist/
+build/
+.repo-meta.json
