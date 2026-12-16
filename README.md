@@ -26,19 +26,7 @@ Open <http://127.0.0.1:8894/> or <http://127.0.0.1:8894/api/demo>. Each request 
 4. Each labelled request reads the same approved rule. Pending rules have no effect; monitor rules return `allow` with the matching rule identifier; enforced writes return `deny`.
 5. A SQL parser accepts only a small SELECT syntax subset against the fixture's `customers` table. Writes, multiple statements, CTEs, functions other than COUNT, SELECT INTO and locking reads are rejected. No statement is executed.
 
-```mermaid
-flowchart LR
-    S[Synthetic completed session finding] --> P[Pending rule template]
-    P --> R[Explicit review]
-    R --> V[Shared reviewed policy revision]
-    C[Claude labelled request] --> E[Provider evaluation]
-    D[Codex labelled request] --> E
-    U[Cursor labelled request] --> E
-    V --> E
-    E --> A[Allow fixture SELECT]
-    E --> B[Deny fixture write]
-    E --> J[Provider v1 JSON response]
-```
+![Learned agent guardrails · Architecture and data flow](docs/architecture.svg)
 
 ## Provider contract and native boundaries
 
@@ -48,7 +36,7 @@ Beacon's `BEACON_POLICY_PROVIDER` setting accepts an executable path without arg
 
 **Measured during development with an isolated disposable environment and the public [v1.3.68 binary](https://github.com/Asymptote-Labs/agent-beacon/releases/tag/v1.3.68):** six actual provider requests/responses passed the upstream v1 JSON Schema. The provider allowed reads and denied writes for all three labels; the native hook returned a block for Claude and Cursor. The public hook returned no Codex block despite the provider's denial. The checked public source has no Codex case in its denial-response mapping. Consequently this project does **not** demonstrate native Codex enforcement. Beacon Cloud's separate signed enforcement path and its documented Codex behavior were not exercised. The native test harness is not part of this project; the included example remains read-only with respect to host agent settings.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connection |
 |---|---|
